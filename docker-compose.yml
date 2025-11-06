@@ -1,0 +1,20 @@
+version: '3'
+
+services:
+  geowebcache:
+    image:  gooin/geowebcache:1.27.3
+    volumes:
+      - ./tiles:/opt/tiles
+      - ./geowebcache.xml:/usr/local/tomcat/webapps/geowebcache/WEB-INF/classes/geowebcache.xml
+      - ./geowebcache-core-context.xml:/usr/local/tomcat/webapps/geowebcache/WEB-INF/classes/geowebcache-core-context.xml
+    environment:
+      - CATALINA_OPTS=-Xms1G -Xmx2G
+    ports:
+      - "8091:8080"
+    restart: no
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/geowebcache/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
